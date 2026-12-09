@@ -32,6 +32,7 @@ class AppContainer(context: Context) {
     val userStore = UserStore(userDb.dao(), appScope)
 
     val settings = Settings(context)
+    init { com.magnatune.player.service.Equalizer.init(context) }
 
     val playback = com.magnatune.player.service.PlaybackController(
         context = context, scope = appScope, credentials = credentials, settings = settings,

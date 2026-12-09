@@ -34,6 +34,8 @@ class CrossfadePlayer(
     private val authHeader: () -> String? = { null },
 ) : SimpleBasePlayer(looper) {
 
+    init { Equalizer.init(context) }
+
     // Tees decoded 16-bit PCM to the AirPlay session while casting (passes audio through unchanged).
     private val tapSink = object : androidx.media3.exoplayer.audio.TeeAudioProcessor.AudioBufferSink {
         override fun flush(sampleRateHz: Int, channelCount: Int, encoding: Int) {}
@@ -55,7 +57,8 @@ class CrossfadePlayer(
             androidx.media3.exoplayer.audio.DefaultAudioSink.Builder(context)
                 .setEnableFloatOutput(false)   // keep 16-bit PCM so the tap matches the ALAC packer
                 .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
-                .setAudioProcessors(arrayOf(androidx.media3.exoplayer.audio.TeeAudioProcessor(tapSink)))
+                // Equalizer first, so the AirPlay tee (and the speakers) both hear the EQ'd audio.
+                .setAudioProcessors(arrayOf(EqAudioProcessor(), androidx.media3.exoplayer.audio.TeeAudioProcessor(tapSink)))
                 .build()
     }
 

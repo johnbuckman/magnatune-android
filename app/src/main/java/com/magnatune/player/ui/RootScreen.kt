@@ -319,8 +319,9 @@ private fun MainNav(vm: MagnatuneViewModel, nav: NavHostController, onPlay: OnPl
             composable(Routes.SETTINGS) {
                 SettingsScreen(vm, onShowHelp = {
                     nav.navigate(Routes.HELP) { popUpTo(Routes.POPULAR); launchSingleTop = true }
-                })
+                }, onShowEqualizer = { nav.navigate(Routes.EQUALIZER) { launchSingleTop = true } })
             }
+            composable(Routes.EQUALIZER) { com.magnatune.player.ui.screens.EqualizerScreen() }
             composable(Routes.HELP) {
                 com.magnatune.player.ui.screens.HelpScreen(onNavigate = { route ->
                     nav.navigate(route) { popUpTo(Routes.POPULAR); launchSingleTop = true }

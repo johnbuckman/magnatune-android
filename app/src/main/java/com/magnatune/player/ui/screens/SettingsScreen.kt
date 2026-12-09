@@ -58,14 +58,31 @@ private fun ToggleRow(label: String, checked: Boolean, onChange: (Boolean) -> Un
 }
 
 @Composable
-fun SettingsScreen(vm: MagnatuneViewModel, onShowHelp: () -> Unit = {}) {
+fun SettingsScreen(vm: MagnatuneViewModel, onShowHelp: () -> Unit = {}, onShowEqualizer: () -> Unit = {}) {
     Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState())) {
         MembershipSection(vm)
         PlaybackSection(vm)
+        SoundSection(onShowEqualizer)
         if (vm.credentials.isMember.collectAsStateWithLifecycle().value) DownloadSection(vm)
         LibrarySection(vm)
         StorageSection(vm)
         AboutSection(onShowHelp)
+    }
+}
+
+/** Settings → Sound: the Equalizer row (opens EqualizerScreen). */
+@Composable
+private fun SoundSection(onShowEqualizer: () -> Unit) {
+    val eq by com.magnatune.player.service.Equalizer.state.collectAsStateWithLifecycle()
+    Section("Sound") {
+        Row(Modifier.fillMaxWidth().clickable(onClick = onShowEqualizer).padding(vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Text("Equalizer", Modifier.weight(1f), color = MaterialTheme.colorScheme.onBackground)
+            Text(if (eq.enabled) eq.preset else "Off", color = MagSecondary)
+            Text("  ›", color = MagSecondary)
+        }
+        Text("Boost or cut bass, mids and treble, with presets and your own saved settings.",
+            style = MaterialTheme.typography.bodySmall, color = MagSecondary)
     }
 }
 

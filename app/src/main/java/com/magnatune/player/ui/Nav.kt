@@ -15,6 +15,7 @@ object Routes {
     const val SETTINGS = "settings"
     const val HELP = "help"
     const val DOWNLOADS = "downloads"
+    const val EQUALIZER = "equalizer"
 
     const val ARTIST = "artist/{id}"
     const val ALBUM = "album/{id}?song={song}"
