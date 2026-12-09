@@ -20,8 +20,8 @@ android {
         applicationId = "com.magnatune.player"
         minSdk = 26
         targetSdk = 35
-        versionCode = 8
-        versionName = "1.0.0-beta5"
+        versionCode = 9
+        versionName = "1.0.0-beta6"
         vectorDrawables { useSupportLibrary = true }
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
